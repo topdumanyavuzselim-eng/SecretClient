@@ -33,6 +33,8 @@ jobs:
           unzip -q SecretClient.zip -d source
           PROJECT_DIR="$(find source -name build.gradle -type f -printf '%h\n' | head -n 1)"
           test -n "$PROJECT_DIR"
+          # Java 9+ defines java.lang.Module; qualify the project's Module type.
+          sed -i 's/List<Module>/List<dev.secret.client.module.Module>/g' "$PROJECT_DIR/src/main/java/dev/secret/client/SecretClient.java"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
       - name: Build mod
