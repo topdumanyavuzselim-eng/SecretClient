@@ -34,7 +34,7 @@ jobs:
           PROJECT_DIR="$(find source -name build.gradle -type f -printf '%h\n' | head -n 1)"
           test -n "$PROJECT_DIR"
           # Java 9+ defines java.lang.Module; qualify the project's Module type.
-          sed -i 's/\\bModule\\b/dev.secret.client.module.Module/g' "$PROJECT_DIR/src/main/java/dev/secret/client/SecretClient.java"
+          sed -i 's/Module/dev.secret.client.module.Module/g' "$PROJECT_DIR/src/main/java/dev/secret/client/SecretClient.java"
           sed -i 's/isFallFlying()/isGliding()/g' "$PROJECT_DIR/src/main/java/dev/secret/client/module/FireworkSwap.java"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
