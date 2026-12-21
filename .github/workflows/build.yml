@@ -3,9 +3,6 @@ name: Build SecretClient
 on:
   push:
     branches: [ main ]
-    paths:
-      - 'SecretClient.zip'
-      - '.github/workflows/build.yml'
   workflow_dispatch:
 
 permissions:
